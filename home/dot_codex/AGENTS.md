@@ -94,3 +94,40 @@ these defaults, including authorization to integrate or push completed work.
 - When a decision is necessary, ask one focused question with a recommendation.
   Continue independent authorized work while waiting.
 - Separate proposed work from implemented and verified behavior.
+
+## Remote Development Previews
+
+Use the self-hosted sish tunnel to expose local development servers when a remote browser preview is requested.
+
+### Tunnel commands
+
+Prefer meaningful, named subdomains for authenticated previews:
+
+```bash
+/usr/bin/ssh -R <NAME>:80:localhost:<PORT> sish
+```
+
+For temporary previews without a predictable URL, let sish generate a random subdomain:
+
+```bash
+/usr/bin/ssh -R 80:localhost:<PORT> sish
+```
+
+### Guidelines
+
+- Always use `/usr/bin/ssh` to bypass the Ghostty SSH wrapper.
+- Verify that the development server responds locally before creating a tunnel.
+- Prefer project names as subdomains for consistent, reusable preview URLs.
+- Reuse existing tunnels where possible.
+- Keep tunnels running in the background while needed.
+- Return the generated HTTPS URL to the user.
+- Stop tunnels when they are no longer needed.
+- Verify that the generated URL is accessible.
+
+### Security
+
+- Only expose development servers when requested.
+- Prefer random subdomains for unauthenticated previews.
+- Never expose databases, administrative interfaces or unrelated services.
+- Treat all preview URLs as public unless protected by authentication.
+- Random subdomains are not a substitute for access control.
