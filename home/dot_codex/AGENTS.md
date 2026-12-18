@@ -82,6 +82,31 @@ these defaults, including authorization to integrate or push completed work.
 - Preserve the repository's author and attribution conventions. Do not invent
   contributors or add a different agent's co-author trailer.
 
+## Orchestration
+
+When work spans several explorations, reviews or implementations, act as an
+orchestrator.
+
+- Keep the main thread for decisions, approvals and coordination. Delegate
+  heavy, exploratory or independent work to child agents, one question per
+  child.
+- Children start with no history. Write self-contained briefs: objective,
+  constraints, files or branch, acceptance criteria, privacy rules and the
+  report format.
+- Ask for short reports with file paths, not transcripts. Show the user only
+  the finalists.
+- Keep durable state (decisions, progress, open questions) in the repository's
+  documents, so a fresh session can resume by reading them.
+- Do not poll running children; wait for the completion notice.
+- Cross-review meaningful work once, read-only, with a different agent. Avoid
+  review loops.
+- Compact or start a fresh session at a natural break, after recording
+  decisions.
+- Follow the project's own roles, branches and approval gates in its
+  `AGENTS.md`. The `orchestrate` skill has the detailed playbook.
+- When the user reads on mobile, show images inline instead of local paths.
+  Do not host content or open a tunnel without asking.
+
 ## Communication
 
 - Give the shortest complete answer. Default to a short paragraph or a few
