@@ -120,6 +120,14 @@ orchestrator.
   Continue independent authorized work while waiting.
 - Separate proposed work from implemented and verified behavior.
 
+## Live state checks
+
+- Never poll live states every few seconds in succession.
+- When a check depends on the user taking an action, pause and wait for their
+  message confirming it before reading state.
+- Give devices or services time to settle when needed, then batch relevant state
+  reads into one check.
+
 ## Remote Development Previews
 
 Use the self-hosted sish tunnel to expose local development servers when a remote browser preview is requested.
