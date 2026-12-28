@@ -1,5 +1,5 @@
 schema_version = 11
-selected_device = "serial:2225scu049e8"
+selected_device = "serial:2612zax9le18"
 
 [devices."serial:2225scu049e8".identity]
 display_name = "MX Mechanical Mini for Mac"
@@ -183,16 +183,18 @@ button_spy = false
 sidetone = false
 
 [devices."serial:2612zax9le18".bindings]
+ThumbwheelScrollUp = "HorizontalScrollRight"
+ThumbwheelScrollDown = "HorizontalScrollLeft"
 
 [devices."serial:2612zax9le18".bindings.GestureButton ]
 CustomShortcut = "Cmd+N"
 
 [devices."serial:2612zax9le18".bindings.HapticPanel]
-Up = "None"
+Up = "MissionControl"
 Down = "None"
 Left = "NextDesktop"
 Right = "PreviousDesktop"
-Click = "MissionControl"
+Click = "None"
 
 [devices."serial:2612zax9le18".per_app_bindings."com.google.Chrome"]
 GestureButton = "NewTab"
