@@ -183,8 +183,6 @@ button_spy = false
 sidetone = false
 
 [devices."serial:2612zax9le18".bindings]
-ThumbwheelScrollUp = "HorizontalScrollRight"
-ThumbwheelScrollDown = "HorizontalScrollLeft"
 
 [devices."serial:2612zax9le18".bindings.GestureButton ]
 CustomShortcut = "Cmd+N"
@@ -195,6 +193,11 @@ Down = "None"
 Left = "NextDesktop"
 Right = "PreviousDesktop"
 Click = "None"
+
+[devices."serial:2612zax9le18".per_app_bindings."com.apple.Safari"]
+GestureButton = "NewTab"
+Forward = "BrowserForward"
+Back = "BrowserBack"
 
 [devices."serial:2612zax9le18".per_app_bindings."com.google.Chrome"]
 GestureButton = "NewTab"
