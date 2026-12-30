@@ -95,7 +95,7 @@ The profile is selected during `chezmoi init` via an interactive prompt and stor
 - **Template variables**: Use chezmoi template variables when appropriate
 - **Idempotency**: Scripts should be safe to run multiple times
 - **Error handling**: Fail gracefully when writing scripts
-- **Comments**: Never add comments
+- **Comments**: Don't leave disabled settings or code commented out. Short section headings and light documentation are fine.
 
 ## Development Workflow
 
