@@ -1,0 +1,52 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [personal, work]
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: brew install chezmoi shellcheck
+
+      - name: Render profile
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          chezmoi init --source "$PWD" --destination "$RUNNER_TEMP/home" \
+            --promptChoice "What type of setup do you want=$PROFILE" \
+            --promptString "What is your email=ci@example.com"
+          grep -q "profile: \"$PROFILE\"" "$HOME/.config/chezmoi/chezmoi.yaml"
+          for template in home/run_*.tmpl; do
+            chezmoi execute-template --source "$PWD" < "$template" \
+              > "$RUNNER_TEMP/$(basename "$template" .tmpl)"
+          done
+          chezmoi apply --source "$PWD" --destination "$RUNNER_TEMP/home" --exclude scripts
+          git config --file "$RUNNER_TEMP/home/.gitconfig" --list > /dev/null
+
+      - name: Check shell scripts
+        run: |
+          shellcheck --severity=warning setup.sh home/dot_local/bin/executable_* "$RUNNER_TEMP"/run_*.sh
+          zsh -n home/dot_zshrc
+          zsh -n home/dot_zprofile
+
+      - name: Parse Brewfile
+        run: |
+          sed -n '/<<EOF$/,/^EOF$/p' "$RUNNER_TEMP/run_onchange_brew-packages.sh" \
+            | sed '1d;$d' > "$RUNNER_TEMP/Brewfile"
+          test -s "$RUNNER_TEMP/Brewfile"
+          brew bundle list --all --file "$RUNNER_TEMP/Brewfile"
