@@ -53,6 +53,8 @@ The profile is selected during `chezmoi init` via an interactive prompt and stor
 │   │   └── executable_git-pullall
 │   ├── dot_zprofile         # Zsh profile (~/.zprofile)
 │   ├── dot_zshrc            # Zsh config (~/.zshrc)
+│   ├── private_dot_ssh/
+│   │   └── private_config   # Shared SSH settings; hosts live in unmanaged ~/.ssh/config.local
 │   ├── run_onchange_after_setup-system.sh.tmpl
 │   └── run_onchange_brew-packages.sh.tmpl
 └── setup.sh
