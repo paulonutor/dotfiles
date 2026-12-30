@@ -9,6 +9,7 @@ osascript -e 'tell application "System Preferences" to quit'
 echo "📚 Show the ~/Library folder"
 chflags nohidden ~/Library
 
+### Input, scrolling, text
 echo "🖱️ Disable natural scrolling and two-finger back/forward swipe"
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
 defaults write NSGlobalDomain AppleEnableSwipeNavigateWithScrolls -bool false
@@ -19,10 +20,12 @@ defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write NSGlobalDomain WebAutomaticSpellingCorrectionEnabled -bool false
 
+### Appearance and menu bar
 echo "🌙 Use Dark mode without wallpaper tinting"
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 defaults write NSGlobalDomain AppleReduceDesktopTinting -bool true
 
+### Dock
 echo "💈 Automatically hide and show the dock"
 defaults write com.apple.dock autohide -bool true
 
@@ -49,6 +52,7 @@ echo "💈 Disable the bottom-right hot corner"
 defaults write com.apple.dock wvous-br-corner -int 1
 defaults write com.apple.dock wvous-br-modifier -int 0
 
+### Desktop and windows
 echo "🪟 Hide desktop icons and widgets"
 defaults write com.apple.WindowManager HideDesktop -bool true
 defaults write com.apple.WindowManager StandardHideWidgets -bool true
@@ -60,6 +64,7 @@ defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool fa
 echo "🪟 Disable tiling by dragging to the top edge"
 defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
 
+### Finder
 echo "📁 Show the Finder status bar"
 defaults write com.apple.finder ShowStatusBar -bool true
 
@@ -81,6 +86,7 @@ echo "📁 Hide external disks and removable media on the desktop"
 defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool false
 defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
 
+### Apply
 echo "♻️ Restarting affected processes"
 for app in Dock Finder SystemUIServer ControlCenter; do
   killall "$app" >/dev/null 2>&1 || true
