@@ -21,7 +21,7 @@ A lot of things! Here's a list of the most important ones 👇🏼:
 
 - [Homebrew](https://brew.sh/)
 - [Starship](https://starship.rs/)
-- [iTerm2](https://iterm2.com/)
+- [Ghostty](https://ghostty.org/)
 - [Zed](https://zed.dev/)
 
 The installation script will define some macOS defaults, install `brew` packages, `casks` and setup the development environment.

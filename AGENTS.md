@@ -20,24 +20,40 @@ The profile is selected during `chezmoi init` via an interactive prompt and stor
 ```
 .
 ├── .chezmoiroot             # Points chezmoi at the managed source subtree
+├── .github/workflows/
+│   └── check.yml            # Renders and checks both profiles
 ├── home/                    # Root of the chezmoi source state
 │   ├── .chezmoi.yaml.tmpl
-│   ├── dot_agents/          # Agent skills (~/.agents/)
-│   │   └── skills/
-│   │       ├── create-readme/
-│   │       └── grill-me/
+│   ├── .chezmoiignore
+│   ├── dot_agents/skills/   # Agent skills (~/.agents/skills/)
+│   │   ├── .chezmoiexternal.yaml  # Skills downloaded from other repositories
+│   │   ├── create-readme/
+│   │   ├── grill-me/
+│   │   ├── independent-review/
+│   │   ├── orchestrate/
+│   │   ├── research-code/
+│   │   └── usage-audit/
 │   ├── dot_claude/          # Claude Code config (~/.claude/)
+│   │   ├── CLAUDE.md        # Imports ~/.codex/AGENTS.md
 │   │   └── symlink_skills   # symlink → ../.agents/skills
+│   ├── dot_codex/
+│   │   └── AGENTS.md        # Shared agent instructions (~/.codex/AGENTS.md)
 │   ├── dot_config/          # Application configs (~/.config/)
+│   │   ├── ghostty/
+│   │   │   └── config.ghostty
+│   │   ├── git/
+│   │   │   └── ignore       # Global gitignore
+│   │   ├── openlogi/
+│   │   │   └── private_config.toml
 │   │   ├── starship.toml
 │   │   └── zed/
 │   │       └── private_settings.json
 │   ├── dot_gitconfig.tmpl   # Git config (~/.gitconfig)
-│   ├── dot_iterm2/          # iTerm2 preferences (~/.iterm2/)
-│   │   └── com.googlecode.iterm2.plist
+│   ├── dot_local/bin/
+│   │   └── executable_git-pullall
 │   ├── dot_zprofile         # Zsh profile (~/.zprofile)
 │   ├── dot_zshrc            # Zsh config (~/.zshrc)
-│   ├── run_once_after_setup-system.sh.tmpl
+│   ├── run_onchange_after_setup-system.sh.tmpl
 │   └── run_onchange_brew-packages.sh.tmpl
 └── setup.sh
 ```
@@ -48,12 +64,13 @@ The profile is selected during `chezmoi init` via an interactive prompt and stor
 
 - `dot_` prefix: creates a `.` file (e.g., `dot_zshrc`: `~/.zshrc`)
 - `.tmpl` suffix: template file processed with Go templates
-- `private_` prefix: file is not printed in `chezmoi diff` output
+- `private_` prefix: removes group and world permissions from the target
+- `executable_` prefix: makes the target executable
 - `symlink_` prefix: creates a symlink; file content is the symlink target
 - `run_once_` prefix: scripts that run once during chezmoi apply
 - `run_onchange_` prefix: scripts that run when their content changes
-- `run_once_after_`: runs after other scripts
-- `run_once_before_`: runs before other scripts
+- `after_` attribute: runs the script after files are updated (e.g., `run_onchange_after_`)
+- `before_` attribute: runs the script before files are updated (e.g., `run_once_before_`)
 
 ### Key files
 
