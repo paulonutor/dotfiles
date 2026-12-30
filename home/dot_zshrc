@@ -1,10 +1,14 @@
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt HIST_REDUCE_BLANKS
+setopt SHARE_HISTORY
 
 HISTSIZE=100000
 SAVEHIST=100000
 HISTFILE=~/.zsh_history
+
+autoload -Uz compinit
+compinit
 
 export EDITOR="zed --wait"
 export VISUAL="zed --wait"
@@ -24,14 +28,13 @@ alias la='ll -a'
 alias dotfiles='curl -sfL https://raw.githubusercontent.com/paulonutor/dotfiles/main/setup.sh | bash'
 
 export NVM_DIR="$HOME/.nvm"
-source $(brew --prefix nvm)/nvm.sh
+[[ -r "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ]] && source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
 
 export GOPATH=$HOME/go
-export GOROOT="$HOMEBREW_PREFIX/opt/go/libexec"
-export PATH="$PATH:${GOPATH}/bin:${GOROOT}/bin"
+export PATH="$PATH:${GOPATH}/bin"
 
-source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[[ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[[ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # Add local binaries to path
 export PATH="$HOME/.local/bin:$PATH"
